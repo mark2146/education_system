@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+
+{% block title %}Bubble Sort{% endblock %}
+
+{% block content %}
+
+<div id="bubbleModule">
+
+    <!-- ================= 標題與原理 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+        <h3 class="mb-3">Bubble Sort（冒泡排序）</h3>
+        <p>
+            Bubble Sort 是一種最基礎的交換排序法。
+            它會從陣列開頭開始，逐一比較相鄰兩個元素，
+            若順序錯誤則交換。
+            每完成一輪，最大元素會被推送到右側，
+            就像氣泡浮到水面一樣。
+        </p>
+    </div>
+
+    <!-- ================= 互動區 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+
+        <div class="mt-2 mb-3">
+            <label class="me-2">長條數量：</label>
+            <input type="range" min="5" max="12" value="6" id="bubbleBarCount">
+            <span id="bubbleCountValue">6</span>
+            <button class="btn btn-dark btn-sm ms-3" id="bubbleGenerateBtn">
+                生成
+            </button>
+        </div>
+
+        <div class="alert alert-light border mb-4" style="font-size:14px;">
+            <strong>使用說明：</strong>
+            <ol class="mt-2 mb-1">
+                <li>橘色長條為目前正在比較的兩個元素。</li>
+                <li>請先點擊左邊的元素。</li>
+                <li>若左邊 &gt; 右邊，請點擊右邊進行交換。</li>
+                <li>若左邊 ≤ 右邊，請再次點擊左邊表示不交換。</li>
+                <li>綠色長條代表已排序完成的位置。</li>
+            </ol>
+        </div>
+
+        <div id="bubbleBarsArea"
+             class="d-flex align-items-end gap-2"
+             style="height:260px;">
+        </div>
+
+    </div>
+
+    <!-- ================= 複雜度分析 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+        <h5 class="mb-4">時間與空間複雜度</h5>
+
+        <div class="row text-center">
+
+            <div class="col-md-4">
+                <div class="p-3 border rounded">
+                    <div class="fw-bold">最佳情況</div>
+                    <div class="text-success fs-5">O(n)</div>
+                    <div class="text-muted small">已排序情況</div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="p-3 border rounded">
+                    <div class="fw-bold">平均 / 最壞</div>
+                    <div class="text-danger fs-5">O(n²)</div>
+                    <div class="text-muted small">反序情況</div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="p-3 border rounded">
+                    <div class="fw-bold">空間複雜度</div>
+                    <div class="fs-5">O(1)</div>
+                    <div class="text-muted small">原地排序</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ================= 程式碼區 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+
+        <h5 class="mb-3">示例程式碼</h5>
+
+        <ul class="nav nav-tabs mb-3">
+            <li class="nav-item">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#python">
+                    Python
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#cpp">
+                    C++
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#java">
+                    Java
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#c">
+                    C
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+
+            <!-- Python -->
+            <div class="tab-pane fade show active" id="python">
+<pre class="bg-light p-3 rounded"><code>
+def bubble_sort(nums):
+    n = len(nums)
+
+    for i in range(n - 1, 0, -1):
+        for j in range(i):
+            if nums[j] > nums[j + 1]:
+                nums[j], nums[j + 1] = nums[j + 1], nums[j]
+</code></pre>
+            </div>
+
+            <!-- C++ -->
+            <div class="tab-pane fade" id="cpp">
+<pre class="bg-light p-3 rounded"><code>
+void bubbleSort(vector<int>& nums) {
+    int n = nums.size();
+
+    for(int i = n - 1; i > 0; i--) {
+        for(int j = 0; j < i; j++) {
+            if(nums[j] > nums[j+1]) {
+                swap(nums[j], nums[j+1]);
+            }
+        }
+    }
+}
+</code></pre>
+            </div>
+
+            <!-- Java -->
+            <div class="tab-pane fade" id="java">
+<pre class="bg-light p-3 rounded"><code>
+public void bubbleSort(int[] nums) {
+    int n = nums.length;
+
+    for(int i = n - 1; i > 0; i--) {
+        for(int j = 0; j < i; j++) {
+            if(nums[j] > nums[j+1]) {
+                int temp = nums[j];
+                nums[j] = nums[j+1];
+                nums[j+1] = temp;
+            }
+        }
+    }
+}
+</code></pre>
+            </div>
+
+            <!-- C -->
+            <div class="tab-pane fade" id="c">
+<pre class="bg-light p-3 rounded"><code>
+#include <stdio.h>
+
+void bubbleSort(int nums[], int n) {
+    for(int i = n - 1; i > 0; i--) {
+        for(int j = 0; j < i; j++) {
+            if(nums[j] > nums[j + 1]) {
+                int temp = nums[j];
+                nums[j] = nums[j + 1];
+                nums[j + 1] = temp;
+            }
+        }
+    }
+}
+
+int main() {
+    int nums[] = {5, 3, 8, 4, 2};
+    int n = sizeof(nums) / sizeof(nums[0]);
+
+    bubbleSort(nums, n);
+
+    for(int i = 0; i < n; i++) {
+        printf("%d ", nums[i]);
+    }
+
+    return 0;
+}
+</code></pre>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block script %}
+<script src="{{ url_for('static', filename='js/bubble.js') }}"></script>
+{% endblock %}

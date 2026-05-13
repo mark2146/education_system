@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Data Structure Intro{% endblock %}
+
+{% block content %}
+
+<div id="dataStructureIntroModule">
+
+    <!-- ================= 標題與介紹 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+        <h3 class="mb-3">Data Structure Introduction（資料結構簡介）</h3>
+        <p>
+            資料結構（Data Structure）是電腦科學中用來
+            <strong>組織、儲存、管理資料</strong> 的方式。
+            選擇不同的資料結構，會直接影響程式的執行效率、
+            搜尋速度、插入刪除成本，以及整體設計方式。
+        </p>
+        <p class="mb-0">
+            常見的資料結構可以分成
+            <strong>線性資料結構</strong> 與
+            <strong>非線性資料結構</strong>。
+        </p>
+    </div>
+
+    <!-- ================= 分類說明 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+        <h5 class="mb-4">資料結構分類</h5>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="p-4 border rounded h-100">
+                    <h6 class="fw-bold mb-3">線性資料結構（Linear Data Structure）</h6>
+                    <p class="mb-2">資料依照單一路徑排列，每個元素通常只有前後關係。</p>
+                    <ul class="mb-0">
+                        <li>Array（陣列）</li>
+                        <li>Linked List（鏈結串列）</li>
+                        <li>Stack（堆疊）</li>
+                        <li>Queue（佇列）</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="p-4 border rounded h-100">
+                    <h6 class="fw-bold mb-3">非線性資料結構（Non-linear Data Structure）</h6>
+                    <p class="mb-2">資料之間不只是一條線，而是可能形成分支或網狀結構。</p>
+                    <ul class="mb-0">
+                        <li>Tree（樹）</li>
+                        <li>Graph（圖）</li>
+                        <li>Heap（堆積）</li>
+                        <li>Hash Table（雜湊表）</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= 常見比較 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+        <h5 class="mb-4">常見資料結構比較</h5>
+
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle text-center">
+                <thead class="table-light">
+                    <tr>
+                        <th>資料結構</th>
+                        <th>特色</th>
+                        <th>常見用途</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Array</td>
+                        <td>記憶體連續、可用 index 快速存取</td>
+                        <td>表格、固定順序資料</td>
+                    </tr>
+                    <tr>
+                        <td>Linked List</td>
+                        <td>節點串接、插入刪除彈性高</td>
+                        <td>動態資料、節點操作</td>
+                    </tr>
+                    <tr>
+                        <td>Tree</td>
+                        <td>具階層結構</td>
+                        <td>檔案系統、搜尋樹</td>
+                    </tr>
+                    <tr>
+                        <td>Graph</td>
+                        <td>節點與邊的關係網路</td>
+                        <td>地圖、社群連結、路徑搜尋</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ================= 導覽入口 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+        <h5 class="mb-4">開始學習</h5>
+
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="p-4 border rounded h-100 text-center">
+                    <h6 class="fw-bold mb-3">Array</h6>
+                    <p class="text-muted small">學習一維、二維、三維陣列與 index 存取概念。</p>
+                    <a href="/array" class="btn btn-dark btn-sm">進入 Array</a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="p-4 border rounded h-100 text-center">
+                    <h6 class="fw-bold mb-3">Linked List</h6>
+                    <p class="text-muted small">學習節點串接、插入、刪除與搜尋概念。</p>
+                    <a href="/linked-list" class="btn btn-dark btn-sm">進入 Linked List</a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="p-4 border rounded h-100 text-center">
+                    <h6 class="fw-bold mb-3">Tree / Graph</h6>
+                    <p class="text-muted small">延伸到樹與圖等更進階的非線性資料結構。</p>
+                    <a href="/preorder" class="btn btn-dark btn-sm">前往樹的章節</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

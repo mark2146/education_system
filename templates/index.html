@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}首頁{% endblock %}
+
+{% block content %}
+
+<style>
+
+h1 {
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #3a3a3a;
+}
+
+/* 卡片縮小版 */
+.card-custom {
+    border-radius: 20px;
+    padding: 40px 15px;     /* 原本 70px → 改小 */
+    font-size: 1.3rem;      /* 字體縮小 */
+    font-weight: 500;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    height: 180px;          /* 原本 260px → 改小 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+    background: white;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+}
+
+.card-custom:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+}
+
+.tone1 { background: #d8cfc4; }
+.tone2 { background: #c9d6df; }
+.tone3 { background: #e6d3c5; }
+.tone4 { background: #d7e8d4; }  /* 新色 */
+
+a {
+    text-decoration: none;
+}
+
+</style>
+
+
+<div class="container py-5">
+    <h1 class="text-center mb-5">演算法學習平台</h1>
+
+    <div class="row g-4 justify-content-center">
+
+        <div class="col-md-3 col-sm-6">
+            <a href="/sorting">
+                <div class="card-custom tone1">
+                    排序
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+            <a href="/tree">
+                <div class="card-custom tone2">
+                    樹
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+            <a href="/graph">
+                <div class="card-custom tone3">
+                    圖論
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+            <a href="/data-structure">
+                <div class="card-custom tone4">
+                    資料結構
+                </div>
+            </a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

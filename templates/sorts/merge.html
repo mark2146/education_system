@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block title %}Merge Sort{% endblock %}
+
+{% block content %}
+
+<div class="card p-4 shadow-sm mb-4">
+    <h3 class="mb-3">Merge Sort（合併排序互動遊戲）</h3>
+    <p class="mb-0">
+        這個版本先顯示分割結果，再進入合併。
+        合併時你要判斷左邊和右邊目前哪個比較小。
+    </p>
+</div>
+
+<div class="card p-4 shadow-sm">
+
+    <div class="alert alert-light border mb-4" style="font-size:14px;">
+        <strong>玩法：</strong>
+        <ol class="mt-2 mb-1">
+            <li>按「生成」建立題目。</li>
+            <li>先看分割結果。</li>
+            <li>按「開始合併」後，進入互動合併。</li>
+            <li>每次比較左邊與右邊目前最前面的數字，選出較小者。</li>
+            <li>如果選錯，系統會提醒你。</li>
+        </ol>
+    </div>
+
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+        <label class="me-2">數量：</label>
+        <input type="range" min="4" max="8" value="6" id="mergeCount">
+        <span id="mergeCountValue">6</span>
+
+        <button class="btn btn-dark btn-sm ms-2" id="mergeGenerate">生成</button>
+        <button class="btn btn-outline-warning btn-sm" id="mergeHint" disabled>提示</button>
+        <button class="btn btn-outline-secondary btn-sm" id="mergeReset" disabled>重新開始</button>
+        <button class="btn btn-outline-primary btn-sm" id="mergeNextStage" disabled>開始合併</button>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="border rounded p-3 bg-light h-100">
+                <div class="fw-bold">目前階段</div>
+                <div id="mergeStage">尚未開始</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="border rounded p-3 bg-light h-100">
+                <div class="fw-bold">步驟</div>
+                <div id="mergeStep">0</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="border rounded p-3 bg-light h-100">
+                <div class="fw-bold">目前比較</div>
+                <div id="mergeCompareText">尚未開始</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="border rounded p-3 bg-light h-100">
+                <div class="fw-bold">訊息</div>
+                <div id="mergeMessage">請先生成題目</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="mergeArea" class="merge-area"></div>
+
+    <div class="mt-4">
+        <div class="fw-bold mb-2">請選出較小者：</div>
+        <div class="d-flex flex-wrap gap-2">
+            <button class="btn btn-primary" id="chooseLeft" disabled>選左邊較小</button>
+            <button class="btn btn-success" id="chooseRight" disabled>選右邊較小</button>
+        </div>
+    </div>
+
+</div>
+
+<style>
+    .merge-area {
+        min-height: 420px;
+        border: 1px solid #dee2e6;
+        border-radius: 12px;
+        background: #fafafa;
+        padding: 20px;
+        overflow-x: auto;
+    }
+
+    .merge-board {
+        min-width: 820px;
+    }
+
+    .merge-title {
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .merge-row {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 18px;
+        min-height: 56px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .merge-box {
+        width: 54px;
+        height: 54px;
+        border: 2px solid #222;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 18px;
+        border-radius: 4px;
+        transition: all 0.2s ease;
+    }
+
+    .split-box {
+        background: #ffffff;
+    }
+
+    .left-active {
+        background: #dbeafe;
+        border: 3px solid #0d6efd;
+    }
+
+    .right-active {
+        background: #ffe5d0;
+        border: 3px solid #fd7e14;
+    }
+
+    .merged-box {
+        background: #e7f7e7;
+        border: 2px solid #198754;
+    }
+
+    .done-box {
+        background: #d1e7dd;
+        border: 3px solid #198754;
+    }
+
+    .merge-section {
+        margin-bottom: 24px;
+    }
+
+    .merge-subtitle {
+        font-weight: 600;
+        color: #495057;
+        margin-bottom: 8px;
+    }
+</style>
+
+{% endblock %}
+
+{% block script %}
+<script src="{{ url_for('static', filename='js/merge.js') }}"></script>
+{% endblock %}

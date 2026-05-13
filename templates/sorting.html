@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}排序總頁面{% endblock %}
+
+{% block content %}
+
+<style>
+    .algo-btn {
+        padding: 15px 30px;
+        border-radius: 20px;
+        border: none;
+        background: #e0e0e0;
+        transition: 0.3s;
+        font-weight: 500;
+        min-width: 160px;
+        display: inline-block;
+        text-decoration: none;
+        color: #333;
+        text-align: center;
+    }
+
+    .algo-btn:hover {
+        background: #c9d6df;
+        color: #111;
+    }
+</style>
+
+<div class="container py-5">
+
+    <h2 class="text-center mb-5">排序演算法模組化系統</h2>
+
+    <div class="d-flex justify-content-center gap-4 flex-wrap">
+
+        <a class="algo-btn" href="/bubble">
+            Bubble Sort
+        </a>
+
+        <a class="algo-btn" href="/insertion">
+            Insertion Sort
+        </a>
+
+        <a class="algo-btn" href="/quick">
+            Quick Sort
+        </a>
+
+        <a class="algo-btn" href="/merge">
+            Merge Sort
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

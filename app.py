@@ -1,0 +1,138 @@
+import os
+from flask import Flask, render_template, request, jsonify
+from dotenv import load_dotenv
+from openai import OpenAI
+
+load_dotenv()
+
+app = Flask(__name__)
+
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
+@app.route("/chat-api", methods=["POST"])
+def chat_api():
+    try:
+        data = request.get_json()
+        user_message = data.get("message", "").strip()
+
+        if not user_message:
+            return jsonify({"reply": "請先輸入訊息喔。"}), 400
+
+        response = client.chat.completions.create(
+            model="gpt-4o-mini",
+            messages=[
+                {
+                    "role": "system",
+                    "content": "你是一個網站內建助理，回答要簡潔、友善、清楚。"
+                },
+                {
+                    "role": "user",
+                    "content": user_message
+                }
+            ]
+        )
+
+        reply = response.choices[0].message.content
+        return jsonify({"reply": reply})
+
+    except Exception as e:
+        return jsonify({"reply": f"發生錯誤：{str(e)}"}), 500
+    
+@app.route("/")
+def home():
+    return render_template("index.html")
+
+@app.route("/sorting")
+def sorting():
+    return render_template("sorting.html")
+
+@app.route("/bubble")
+def bubble():
+    return render_template("sorts/bubble.html")
+
+@app.route("/insertion")
+def insertion():
+    return render_template("sorts/insertion.html")
+
+@app.route("/quick")
+def quick():
+    return render_template("sorts/quick.html")
+
+@app.route("/merge")
+def merge():
+    return render_template("sorts/merge.html")
+
+@app.route("/tree")
+def tree():
+    return render_template("trees.html")
+
+@app.route("/graph")
+def graph():
+    return render_template("graph.html")
+
+@app.route("/preorder")
+def preorder():
+    return render_template("tree/preorder.html")
+
+@app.route("/inorder")
+def inorder():
+    return render_template("tree/inorder.html")
+
+@app.route("/postorder")
+def postorder():
+    return render_template("tree/postorder.html")
+
+@app.route("/binary-tree-traversal")
+def binary_tree_traversal():
+    return render_template("binary_tree_traversal.html")
+
+@app.route("/bst")
+def bst():
+    return render_template("bst.html")
+
+@app.route("/binary_tree")
+def binary_tree():
+    return render_template("binary_tree.html")
+
+@app.route("/bst-insert")
+def bst_insert():
+    return render_template("tree/bst_insert.html")
+
+@app.route("/bst-search")
+def bst_search():
+    return render_template("tree/bst_search.html")
+
+@app.route("/bst-delete")
+def bst_delete():
+    return render_template("tree/bst_delete.html")
+
+@app.route("/dfs")
+def dfs():
+    return render_template("graph/dfs.html")
+
+@app.route("/bfs")
+def bfs():
+    return render_template("graph/bfs.html")
+
+@app.route("/dijkstra")
+def dijkstra():
+    return render_template("graph/dijkstra.html")
+
+@app.route("/data-structure-intro")
+def data_structure_intro():
+    return render_template("structure/data_structure_intro.html")
+
+@app.route("/array")
+def array_page():
+    return render_template("structure/array.html")
+
+@app.route("/linked-list")
+def linked_list():
+    return render_template("structure/linked_list.html")
+
+@app.route("/data-structure")
+def data_structure():
+    return render_template("data_structure.html")
+
+if __name__ == "__main__":
+    app.run(debug=True)

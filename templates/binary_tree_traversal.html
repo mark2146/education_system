@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Binary Tree Traversal{% endblock %}
+
+{% block content %}
+
+<style>
+    .algo-btn {
+        padding: 15px 30px;
+        border-radius: 20px;
+        border: none;
+        background: #e0e0e0;
+        transition: 0.3s;
+        font-weight: 500;
+        min-width: 220px;
+        display: inline-block;
+        text-decoration: none;
+        color: #333;
+        text-align: center;
+    }
+
+    .algo-btn:hover {
+        background: #c9d6df;
+        color: #111;
+    }
+</style>
+
+<div class="container py-5">
+
+    <h2 class="text-center mb-5">Binary Tree Traversal 模組</h2>
+
+    <div class="d-flex justify-content-center gap-4 flex-wrap">
+
+        <a class="algo-btn" href="/preorder">
+            Preorder Traversal
+        </a>
+
+        <a class="algo-btn" href="/inorder">
+            Inorder Traversal
+        </a>
+
+        <a class="algo-btn" href="/postorder">
+            Postorder Traversal
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

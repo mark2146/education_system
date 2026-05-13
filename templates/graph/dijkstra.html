@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+
+{% block title %}Dijkstra{% endblock %}
+
+{% block content %}
+
+<div id="dijkstraModule">
+
+    <!-- ================= 標題與原理 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+        <h3 class="mb-3">Dijkstra（最短路徑演算法）</h3>
+        <p>
+            Dijkstra 用來求 <strong>單源最短路徑（Single-Source Shortest Path）</strong>，
+            適用於 <strong>所有邊權重皆為非負</strong> 的加權圖。
+            <br>
+            核心流程是反覆選出 <strong>目前距離 dist 最小的未確定節點</strong>，並用它去 <strong>Relax</strong> 相鄰邊。
+        </p>
+        <div class="text-muted small">
+            本互動版本：請你每一步點選「下一個會被確定（fixed）」的節點（也就是 priority queue 會 pop 出來的節點）。
+        </div>
+    </div>
+
+    <!-- ================= 互動區 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+
+        <div class="mt-2 mb-3 d-flex gap-2 flex-wrap">
+            <button class="btn btn-dark btn-sm" id="generateGraphBtn">生成隨機加權圖</button>
+            <button class="btn btn-outline-secondary btn-sm" id="resetBtn">重置</button>
+        </div>
+
+        <div class="alert alert-light border mb-4" style="font-size:14px;">
+            <strong>使用說明：</strong>
+            <ol class="mt-2 mb-1">
+                <li>請先點擊「生成隨機加權圖」。</li>
+                <li>從 <strong>Start</strong> 開始（dist[start]=0）。</li>
+                <li>每一步請點選 <strong>dist 最小且尚未 fixed 的節點</strong>（Dijkstra 下一個確定的節點）。</li>
+                <li>點對會變綠（代表 fixed）。點錯會短暫變紅。</li>
+                <li>下方表格會顯示每一步的 dist 更新結果。</li>
+            </ol>
+            <div class="mt-2">
+                <span class="badge bg-warning text-dark">注意</span>
+                Dijkstra 只適用於 <strong>非負權重</strong>（本題權重 1~9）。
+            </div>
+        </div>
+
+        <!-- Graph 顯示區 -->
+        <div id="graphArea"
+             class="border rounded p-3 mb-3"
+             style="min-height:320px;">
+        </div>
+
+        <div class="row g-3">
+            <div class="col-lg-7">
+                <div class="p-3 border rounded bg-light">
+                    <div class="fw-bold mb-2">固定順序（Fixed Order）</div>
+                    <div id="fixedResult" class="text-primary fw-bold"></div>
+                    <div class="text-muted small mt-1">你每點一次代表確定一個節點的最短距離</div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="p-3 border rounded bg-light">
+                    <div class="fw-bold mb-2">目前候選（未 fixed 中 dist 最小）</div>
+                    <div id="nextHint" class="fw-bold"></div>
+                    <div class="text-muted small mt-1">（教學用，可關掉：把 JS 的 showHint 改 false）</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- dist 表 -->
+        <div class="mt-3 p-3 border rounded">
+            <div class="fw-bold mb-2">dist[]（最短距離表）</div>
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Node</th>
+                            <th>dist</th>
+                            <th>prev</th>
+                            <th>status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="distTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ================= 複雜度分析 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+        <h5 class="mb-4">時間與空間複雜度</h5>
+
+        <div class="row text-center">
+            <div class="col-md-6">
+                <div class="p-3 border rounded">
+                    <div class="fw-bold">時間複雜度</div>
+                    <div class="text-success fs-5">O((V+E) log V)</div>
+                    <div class="text-muted small">使用 priority queue 實作</div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="p-3 border rounded">
+                    <div class="fw-bold">空間複雜度</div>
+                    <div class="fs-5">O(V + E)</div>
+                    <div class="text-muted small">圖結構 + dist/prev/visited</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= 程式碼區 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+        <h5 class="mb-3">示例程式碼</h5>
+
+        <ul class="nav nav-tabs mb-3">
+            <li class="nav-item">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#python">
+                    Python
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#cpp">
+                    C++
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+
+            <div class="tab-pane fade show active" id="python">
+<pre class="bg-light p-3 rounded"><code>
+import heapq
+
+def dijkstra(start, adj):
+    INF = 10**18
+    dist = {u: INF for u in adj}
+    prev = {u: None for u in adj}
+    dist[start] = 0
+
+    pq = [(0, start)]
+    visited = set()
+
+    while pq:
+        d, u = heapq.heappop(pq)
+        if u in visited: 
+            continue
+        visited.add(u)
+
+        for v, w in adj[u]:
+            if dist[v] > d + w:
+                dist[v] = d + w
+                prev[v] = u
+                heapq.heappush(pq, (dist[v], v))
+
+    return dist, prev
+</code></pre>
+            </div>
+
+            <div class="tab-pane fade" id="cpp">
+<pre class="bg-light p-3 rounded"><code>
+#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+void dijkstra(int s, vector&lt;vector&lt;pair&lt;int,int&gt;&gt;&gt;& adj){
+    const long long INF = 4e18;
+    int n = adj.size();
+    vector&lt;long long&gt; dist(n, INF);
+    vector&lt;int&gt; prev(n, -1);
+    vector&lt;bool&gt; vis(n,false);
+
+    priority_queue&lt;pair&lt;long long,int&gt;, 
+                   vector&lt;pair&lt;long long,int&gt;&gt;, 
+                   greater&lt;pair&lt;long long,int&gt;&gt;&gt; pq;
+
+    dist[s]=0;
+    pq.push({0,s});
+
+    while(!pq.empty()){
+        auto [d,u]=pq.top(); pq.pop();
+        if(vis[u]) continue;
+        vis[u]=true;
+
+        for(auto [v,w]: adj[u]){
+            if(dist[v] &gt; d + w){
+                dist[v] = d + w;
+                prev[v] = u;
+                pq.push({dist[v], v});
+            }
+        }
+    }
+}
+</code></pre>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block script %}
+<script src="{{ url_for('static', filename='js/dijkstra.js') }}"></script>
+{% endblock %}

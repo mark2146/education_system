@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}資料結構總頁面{% endblock %}
+
+{% block content %}
+
+<style>
+    .algo-btn {
+        padding: 15px 30px;
+        border-radius: 20px;
+        border: none;
+        background: #e0e0e0;
+        transition: 0.3s;
+        font-weight: 500;
+        min-width: 220px;
+        display: inline-block;
+        text-decoration: none;
+        color: #333;
+        text-align: center;
+    }
+
+    .algo-btn:hover {
+        background: #c9d6df;
+        color: #111;
+        transform: translateY(-2px);
+    }
+</style>
+
+<div class="container py-5">
+
+    <!-- 標題 -->
+    <h2 class="text-center mb-5">資料結構模組化系統</h2>
+
+    <!-- 按鈕區 -->
+    <div class="d-flex justify-content-center gap-4 flex-wrap">
+
+        <!-- ⭐ 建議加這個（跟 tree 一樣有總覽） -->
+        <a class="algo-btn" href="/data-structure-intro">
+            Data Structure 基本介紹
+        </a>
+
+        <a class="algo-btn" href="/array">
+            Array（陣列）
+        </a>
+
+        <a class="algo-btn" href="/linked-list">
+            Linked List（鏈結串列）
+        </a>
+
+        <!-- 未來擴充 -->
+        <!--
+        <a class="algo-btn" href="/stack">
+            Stack（堆疊）
+        </a>
+
+        <a class="algo-btn" href="/queue">
+            Queue（佇列）
+        </a>
+        -->
+
+    </div>
+
+</div>
+
+{% endblock %}

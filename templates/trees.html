@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Tree 總頁面{% endblock %}
+
+{% block content %}
+
+<style>
+    .algo-btn {
+        padding: 15px 30px;
+        border-radius: 20px;
+        border: none;
+        background: #e0e0e0;
+        transition: 0.3s;
+        font-weight: 500;
+        min-width: 200px;
+        display: inline-block;
+        text-decoration: none;
+        color: #333;
+        text-align: center;
+    }
+
+    .algo-btn:hover {
+        background: #c9d6df;
+        color: #111;
+    }
+</style>
+
+<div class="container py-5">
+
+    <h2 class="text-center mb-5">樹結構模組化系統</h2>
+
+    <div class="d-flex justify-content-center gap-4 flex-wrap">
+
+        <a class="algo-btn" href="/binary_tree">
+            Binary Tree 基本介紹
+        </a>
+
+        <a class="algo-btn" href="/binary-tree-traversal">
+            Binary Tree Traversal
+        </a>
+
+        <a class="algo-btn" href="/bst">
+            Binary Search Tree
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+
+{% block title %}BST Insert{% endblock %}
+
+{% block content %}
+
+<div id="bstInsertModule">
+
+    <!-- ================= 標題與原理 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+        <h3 class="mb-3">Binary Search Tree Insert（BST 插入）</h3>
+        <p>
+            Binary Search Tree（BST）是一種具有排序特性的二元樹。
+            在 BST 中，插入新節點時必須遵守以下規則：
+            <br><br>
+            <strong>① 若新值小於目前節點，往左子樹走</strong><br>
+            <strong>② 若新值大於目前節點，往右子樹走</strong><br>
+            <strong>③ 持續比較，直到找到空的位置插入</strong>
+        </p>
+        <p class="mb-0">
+            例如插入數字 <strong>45</strong> 時，會從根節點開始比較，
+            若 45 比目前節點小就往左，比目前節點大就往右，
+            直到找到適合的位置為止。
+        </p>
+    </div>
+
+    <!-- ================= 互動區 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+
+        <div class="row g-2 align-items-center mb-3">
+            <div class="col-md-4">
+                <button class="btn btn-dark btn-sm" id="generateTreeBtn">
+                    生成範例 BST
+                </button>
+            </div>
+            <div class="col-md-4">
+                <input type="number" id="insertValueInput" class="form-control form-control-sm" placeholder="輸入要插入的數字">
+            </div>
+            <div class="col-md-4">
+                <button class="btn btn-primary btn-sm" id="startInsertBtn">
+                    開始插入
+                </button>
+            </div>
+        </div>
+
+        <div class="alert alert-light border mb-4" style="font-size:14px;">
+            <strong>使用說明：</strong>
+            <ol class="mt-2 mb-1">
+                <li>請先點擊「生成範例 BST」。</li>
+                <li>輸入一個要插入的新數字。</li>
+                <li>按下「開始插入」。</li>
+                <li>接著依照 BST 規則，點選正確的比較路徑。</li>
+                <li>若新值比目前節點小，請點左子樹方向的節點。</li>
+                <li>若新值比目前節點大，請點右子樹方向的節點。</li>
+                <li>最後找到正確位置後，系統會自動完成插入。</li>
+            </ol>
+        </div>
+
+        <div class="mb-3">
+            <strong>目前要插入的值：</strong>
+            <span id="targetInsertValue" class="text-danger fw-bold">尚未設定</span>
+        </div>
+
+        <div class="mb-3">
+            <strong>提示訊息：</strong>
+            <span id="insertHint" class="text-secondary fw-bold">請先生成樹並輸入數字</span>
+        </div>
+
+        <!-- 樹顯示區 -->
+        <div id="treeArea"
+            class="border rounded p-3 mb-3"
+            style="min-height:420px;">
+        </div>
+
+        <div>
+            <strong>插入路徑：</strong>
+            <span id="insertPath" class="ms-2 text-primary fw-bold"></span>
+        </div>
+
+    </div>
+
+    <!-- ================= 複雜度分析 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+        <h5 class="mb-4">時間與空間複雜度</h5>
+
+        <div class="row text-center">
+
+            <div class="col-md-6">
+                <div class="p-3 border rounded">
+                    <div class="fw-bold">時間複雜度</div>
+                    <div class="text-success fs-5">O(h)</div>
+                    <div class="text-muted small">h 為樹的高度；平均約為 O(log n)，最差為 O(n)</div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="p-3 border rounded">
+                    <div class="fw-bold">空間複雜度</div>
+                    <div class="fs-5">O(h)</div>
+                    <div class="text-muted small">若使用遞迴插入，需遞迴堆疊空間</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ================= 程式碼區 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+
+        <h5 class="mb-3">示例程式碼</h5>
+
+        <ul class="nav nav-tabs mb-3">
+            <li class="nav-item">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#python">
+                    Python
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#cpp">
+                    C++
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#java">
+                    Java
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#c">
+                    C
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+
+            <!-- Python -->
+            <div class="tab-pane fade show active" id="python">
+<pre class="bg-light p-3 rounded"><code>
+class Node:
+    def __init__(self, val):
+        self.val = val
+        self.left = None
+        self.right = None
+
+def insert(root, val):
+    if root is None:
+        return Node(val)
+
+    if val < root.val:
+        root.left = insert(root.left, val)
+    elif val > root.val:
+        root.right = insert(root.right, val)
+
+    return root
+</code></pre>
+            </div>
+
+            <!-- C++ -->
+            <div class="tab-pane fade" id="cpp">
+<pre class="bg-light p-3 rounded"><code>
+Node* insert(Node* root, int val) {
+    if (root == nullptr) {
+        return new Node(val);
+    }
+
+    if (val < root->val) {
+        root->left = insert(root->left, val);
+    } else if (val > root->val) {
+        root->right = insert(root->right, val);
+    }
+
+    return root;
+}
+</code></pre>
+            </div>
+
+            <!-- Java -->
+            <div class="tab-pane fade" id="java">
+<pre class="bg-light p-3 rounded"><code>
+public Node insert(Node root, int val) {
+    if (root == null) {
+        return new Node(val);
+    }
+
+    if (val < root.val) {
+        root.left = insert(root.left, val);
+    } else if (val > root.val) {
+        root.right = insert(root.right, val);
+    }
+
+    return root;
+}
+</code></pre>
+            </div>
+
+            <!-- C -->
+            <div class="tab-pane fade" id="c">
+<pre class="bg-light p-3 rounded"><code>
+struct Node* insert(struct Node* root, int val) {
+    if (root == NULL) {
+        return createNode(val);
+    }
+
+    if (val < root->val) {
+        root->left = insert(root->left, val);
+    } else if (val > root->val) {
+        root->right = insert(root->right, val);
+    }
+
+    return root;
+}
+</code></pre>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block script %}
+<script src="{{ url_for('static', filename='js/bst_insert.js') }}"></script>
+{% endblock %}

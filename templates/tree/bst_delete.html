@@ -1,0 +1,250 @@
+{% extends "base.html" %}
+
+{% block title %}BST Delete{% endblock %}
+
+{% block content %}
+
+<div id="bstDeleteModule">
+
+    <!-- ================= 標題與原理 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+        <h3 class="mb-3">Binary Search Tree Delete（BST 刪除）</h3>
+        <p>
+            Binary Search Tree（BST）的刪除比搜尋與插入更複雜，
+            因為刪除節點後仍必須維持 BST 的排序特性。
+        </p>
+        <p>
+            刪除時通常分為三種情況：
+            <br><br>
+            <strong>① 目標節點沒有子節點：</strong> 直接刪除<br>
+            <strong>② 目標節點只有一個子節點：</strong> 用其子節點補上<br>
+            <strong>③ 目標節點有兩個子節點：</strong> 使用右子樹最小值（Inorder Successor）取代
+        </p>
+        <p class="mb-0">
+            在這個互動中，你需要先依照 BST 搜尋規則，
+            點出正確的搜尋路徑找到目標節點，之後系統會自動完成刪除。
+        </p>
+    </div>
+
+    <!-- ================= 互動區 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+
+        <div class="row g-2 align-items-center mb-3">
+            <div class="col-md-4">
+                <button class="btn btn-dark btn-sm" id="generateTreeBtn">
+                    生成範例 BST
+                </button>
+            </div>
+            <div class="col-md-4">
+                <input type="number" id="deleteValueInput" class="form-control form-control-sm" placeholder="輸入要刪除的數字">
+            </div>
+            <div class="col-md-4">
+                <button class="btn btn-danger btn-sm" id="startDeleteBtn">
+                    開始刪除
+                </button>
+            </div>
+        </div>
+
+        <div class="alert alert-light border mb-4" style="font-size:14px;">
+            <strong>使用說明：</strong>
+            <ol class="mt-2 mb-1">
+                <li>請先點擊「生成範例 BST」。</li>
+                <li>輸入一個要刪除的數字。</li>
+                <li>按下「開始刪除」。</li>
+                <li>依照 BST 搜尋規則，逐步點選正確的搜尋路徑。</li>
+                <li>找到目標節點後，系統會自動進行刪除。</li>
+                <li>若該值不存在，系統會提示找不到目標。</li>
+            </ol>
+        </div>
+
+        <div class="mb-3">
+            <strong>目前要刪除的值：</strong>
+            <span id="targetDeleteValue" class="text-danger fw-bold">尚未設定</span>
+        </div>
+
+        <div class="mb-3">
+            <strong>提示訊息：</strong>
+            <span id="deleteHint" class="text-secondary fw-bold">請先生成樹並輸入數字</span>
+        </div>
+
+        <div id="treeArea"
+             class="border rounded p-3 mb-3"
+             style="min-height:420px; background:#fff; overflow-x:auto;">
+        </div>
+
+        <div>
+            <strong>刪除路徑：</strong>
+            <span id="deletePath" class="ms-2 text-primary fw-bold"></span>
+        </div>
+
+    </div>
+
+    <!-- ================= 複雜度分析 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+        <h5 class="mb-4">時間與空間複雜度</h5>
+
+        <div class="row text-center">
+            <div class="col-md-6">
+                <div class="p-3 border rounded">
+                    <div class="fw-bold">時間複雜度</div>
+                    <div class="text-success fs-5">O(h)</div>
+                    <div class="text-muted small">h 為樹的高度；平均約為 O(log n)，最差為 O(n)</div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="p-3 border rounded">
+                    <div class="fw-bold">空間複雜度</div>
+                    <div class="fs-5">O(h)</div>
+                    <div class="text-muted small">若使用遞迴刪除，需遞迴堆疊空間</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= 程式碼區 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+        <h5 class="mb-3">示例程式碼</h5>
+
+        <ul class="nav nav-tabs mb-3">
+            <li class="nav-item">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#python">
+                    Python
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#cpp">
+                    C++
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#java">
+                    Java
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#c">
+                    C
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+
+            <div class="tab-pane fade show active" id="python">
+<pre class="bg-light p-3 rounded"><code>
+def delete(root, key):
+    if root is None:
+        return None
+
+    if key < root.val:
+        root.left = delete(root.left, key)
+    elif key > root.val:
+        root.right = delete(root.right, key)
+    else:
+        if root.left is None:
+            return root.right
+        if root.right is None:
+            return root.left
+
+        successor = root.right
+        while successor.left:
+            successor = successor.left
+
+        root.val = successor.val
+        root.right = delete(root.right, successor.val)
+
+    return root
+</code></pre>
+            </div>
+
+            <div class="tab-pane fade" id="cpp">
+<pre class="bg-light p-3 rounded"><code>
+Node* deleteNode(Node* root, int key) {
+    if (root == nullptr) return nullptr;
+
+    if (key < root->val) {
+        root->left = deleteNode(root->left, key);
+    } else if (key > root->val) {
+        root->right = deleteNode(root->right, key);
+    } else {
+        if (root->left == nullptr) return root->right;
+        if (root->right == nullptr) return root->left;
+
+        Node* successor = root->right;
+        while (successor->left != nullptr) {
+            successor = successor->left;
+        }
+
+        root->val = successor->val;
+        root->right = deleteNode(root->right, successor->val);
+    }
+
+    return root;
+}
+</code></pre>
+            </div>
+
+            <div class="tab-pane fade" id="java">
+<pre class="bg-light p-3 rounded"><code>
+public Node delete(Node root, int key) {
+    if (root == null) return null;
+
+    if (key < root.val) {
+        root.left = delete(root.left, key);
+    } else if (key > root.val) {
+        root.right = delete(root.right, key);
+    } else {
+        if (root.left == null) return root.right;
+        if (root.right == null) return root.left;
+
+        Node successor = root.right;
+        while (successor.left != null) {
+            successor = successor.left;
+        }
+
+        root.val = successor.val;
+        root.right = delete(root.right, successor.val);
+    }
+
+    return root;
+}
+</code></pre>
+            </div>
+
+            <div class="tab-pane fade" id="c">
+<pre class="bg-light p-3 rounded"><code>
+struct Node* deleteNode(struct Node* root, int key) {
+    if (root == NULL) return NULL;
+
+    if (key < root->val) {
+        root->left = deleteNode(root->left, key);
+    } else if (key > root->val) {
+        root->right = deleteNode(root->right, key);
+    } else {
+        if (root->left == NULL) return root->right;
+        if (root->right == NULL) return root->left;
+
+        struct Node* successor = root->right;
+        while (successor->left != NULL) {
+            successor = successor->left;
+        }
+
+        root->val = successor->val;
+        root->right = deleteNode(root->right, successor->val);
+    }
+
+    return root;
+}
+</code></pre>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block script %}
+<script src="{{ url_for('static', filename='js/bst_delete.js') }}"></script>
+{% endblock %}

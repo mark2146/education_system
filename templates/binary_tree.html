@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block title %}Binary Tree{% endblock %}
+
+{% block content %}
+
+<div id="binaryTreeModule">
+
+    <!-- ================= 標題與原理 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+        <h3 class="mb-3">Binary Tree（二元樹）</h3>
+        <p>
+            Binary Tree（二元樹）是一種樹狀資料結構，
+            每個節點最多只能有兩個子節點，通常稱為：
+            <strong>Left Child（左子節點）</strong> 與
+            <strong>Right Child（右子節點）</strong>。
+        </p>
+        <p>
+            Binary Tree 本身只限制「每個節點最多兩個孩子」，
+            但<strong>不一定有大小順序</strong>。
+            若進一步要求左邊都比根小、右邊都比根大，
+            那就稱為 <strong>Binary Search Tree（BST）</strong>。
+        </p>
+        <p class="mb-0">
+            在這個互動遊戲中，你需要把亂掉的節點重新排列，
+            讓整棵樹符合 <strong>BST 規則</strong>。
+        </p>
+    </div>
+
+    <!-- ================= 互動區 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+        <div class="row g-2 align-items-center mb-3">
+            <div class="col-md-8">
+                <input
+                    type="text"
+                    id="numbersInput"
+                    class="form-control"
+                    placeholder="輸入 7 個不重複整數，例如：50,30,70,20,40,60,80">
+            </div>
+            <div class="col-md-4 d-flex gap-2">
+                <button class="btn btn-dark btn-sm" id="generateTreeBtn">生成亂數樹</button>
+                <button class="btn btn-success btn-sm" id="checkTreeBtn">檢查答案</button>
+            </div>
+        </div>
+
+        <div class="alert alert-light border mb-4" style="font-size:14px;">
+            <strong>使用說明：</strong>
+            <ol class="mt-2 mb-1">
+                <li>請輸入 <strong>7 個不重複整數</strong>。</li>
+                <li>點擊「生成亂數樹」後，系統會把數字隨機放進樹節點。</li>
+                <li>你可以<strong>依序點兩個節點</strong>，系統會交換它們的位置。</li>
+                <li>目標是讓整棵樹符合 <strong>BST 規則</strong>。</li>
+                <li>整理完成後，按下「檢查答案」。</li>
+            </ol>
+        </div>
+
+        <div class="mb-3">
+            <strong>提示訊息：</strong>
+            <span id="gameHint" class="text-secondary fw-bold">請先輸入 7 個不重複整數</span>
+        </div>
+
+        <div id="treeArea"
+             class="border rounded p-3 mb-3"
+             style="min-height:420px; background:#fff; overflow-x:auto;">
+        </div>
+
+        <div>
+            <strong>目前選取：</strong>
+            <span id="selectedInfo" class="ms-2 text-primary fw-bold">尚未選取節點</span>
+        </div>
+    </div>
+
+    <!-- ================= 複雜度分析 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+        <h5 class="mb-4">觀念補充</h5>
+
+        <div class="row text-center">
+            <div class="col-md-6">
+                <div class="p-3 border rounded">
+                    <div class="fw-bold">Binary Tree</div>
+                    <div class="fs-5">每節點最多兩個孩子</div>
+                    <div class="text-muted small">不一定有大小順序</div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="p-3 border rounded">
+                    <div class="fw-bold">Binary Search Tree</div>
+                    <div class="fs-5">Left &lt; Root &lt; Right</div>
+                    <div class="text-muted small">支援高效率搜尋、插入、刪除</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= 程式碼區 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+        <h5 class="mb-3">示例程式碼（BST 驗證）</h5>
+
+        <ul class="nav nav-tabs mb-3">
+            <li class="nav-item">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#python">
+                    Python
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#cpp">
+                    C++
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#java">
+                    Java
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#c">
+                    C
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+
+            <div class="tab-pane fade show active" id="python">
+<pre class="bg-light p-3 rounded"><code>
+def is_bst(arr, i=0, low=float("-inf"), high=float("inf")):
+    if i >= len(arr) or arr[i] is None:
+        return True
+
+    if not (low < arr[i] < high):
+        return False
+
+    return (is_bst(arr, 2*i+1, low, arr[i]) and
+            is_bst(arr, 2*i+2, arr[i], high))
+</code></pre>
+            </div>
+
+            <div class="tab-pane fade" id="cpp">
+<pre class="bg-light p-3 rounded"><code>
+bool isBST(vector<int>& arr, int i, int low, int high) {
+    if (i >= arr.size()) return true;
+
+    if (!(low < arr[i] && arr[i] < high)) return false;
+
+    return isBST(arr, 2*i+1, low, arr[i]) &&
+           isBST(arr, 2*i+2, arr[i], high);
+}
+</code></pre>
+            </div>
+
+            <div class="tab-pane fade" id="java">
+<pre class="bg-light p-3 rounded"><code>
+public boolean isBST(int[] arr, int i, int low, int high) {
+    if (i >= arr.length) return true;
+
+    if (!(low < arr[i] && arr[i] < high)) return false;
+
+    return isBST(arr, 2*i+1, low, arr[i]) &&
+           isBST(arr, 2*i+2, arr[i], high);
+}
+</code></pre>
+            </div>
+
+            <div class="tab-pane fade" id="c">
+<pre class="bg-light p-3 rounded"><code>
+int isBST(int arr[], int n, int i, int low, int high) {
+    if (i >= n) return 1;
+
+    if (!(low < arr[i] && arr[i] < high)) return 0;
+
+    return isBST(arr, n, 2*i+1, low, arr[i]) &&
+           isBST(arr, n, 2*i+2, arr[i], high);
+}
+</code></pre>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block script %}
+<script src="{{ url_for('static', filename='js/binary_tree.js') }}"></script>
+{% endblock %}

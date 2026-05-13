@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}圖論演算法{% endblock %}
+
+{% block content %}
+
+<style>
+    .algo-btn {
+        padding: 15px 30px;
+        border-radius: 20px;
+        border: none;
+        background: #e0e0e0;
+        transition: 0.3s;
+        font-weight: 500;
+        min-width: 160px;
+        display: inline-block;
+        text-decoration: none;
+        color: #333;
+        text-align: center;
+    }
+
+    .algo-btn:hover {
+        background: #c9d6df;
+        color: #111;
+    }
+</style>
+
+<div class="container py-5">
+
+    <h2 class="text-center mb-5">Graph Algorithms 圖論演算法</h2>
+
+    <div class="d-flex justify-content-center gap-4 flex-wrap">
+
+        <a class="algo-btn" href="/dfs">
+            DFS<br>
+            Depth First Search
+        </a>
+
+        <a class="algo-btn" href="/bfs">
+            BFS<br>
+            Breadth First Search
+        </a>
+
+        <a class="algo-btn" href="/dijkstra">
+            Dijkstra<br>
+            Shortest Path
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block title %}Linked List{% endblock %}
+
+{% block content %}
+
+<div id="linkedListModule">
+
+    <!-- ================= 標題與原理 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+        <h3 class="mb-3">Linked List（鏈結串列）</h3>
+        <p>
+            Linked List 是由一個一個節點（Node）串接起來的資料結構。
+            每個節點通常包含兩部分：
+            <br>
+            <strong>① 資料（data）</strong><br>
+            <strong>② 指向下一個節點的指標（next）</strong>
+        </p>
+        <p>
+            與 Array 不同，Linked List 的節點在記憶體中
+            <strong>不需要連續排列</strong>，
+            因此在某些情況下插入與刪除更方便。
+        </p>
+        <p class="mb-0">
+            但如果要搜尋特定位置，通常需要從頭節點開始一個一個往下找。
+        </p>
+    </div>
+
+    <!-- ================= 互動區 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+
+        <div class="row g-2 mb-3">
+            <div class="col-md-4">
+                <input type="number" id="valueInput" class="form-control" placeholder="輸入數字">
+            </div>
+
+            <div class="col-md-8 d-flex flex-wrap gap-2">
+                <button class="btn btn-dark btn-sm" id="appendBtn">尾端插入</button>
+                <button class="btn btn-primary btn-sm" id="prependBtn">頭部插入</button>
+                <button class="btn btn-danger btn-sm" id="deleteBtn">刪除數值</button>
+                <button class="btn btn-success btn-sm" id="searchBtn">搜尋數值</button>
+                <button class="btn btn-secondary btn-sm" id="clearBtn">清空</button>
+            </div>
+        </div>
+
+        <div class="alert alert-light border mb-4" style="font-size:14px;">
+            <strong>使用說明：</strong>
+            <ol class="mt-2 mb-1">
+                <li>輸入一個數字。</li>
+                <li>可選擇從頭部插入或尾端插入。</li>
+                <li>按「刪除數值」會刪掉第一個符合的節點。</li>
+                <li>按「搜尋數值」會高亮符合的節點。</li>
+            </ol>
+        </div>
+
+        <div class="mb-3">
+            <strong>提示訊息：</strong>
+            <span id="listHint" class="text-secondary fw-bold">請先輸入數字並操作 Linked List</span>
+        </div>
+
+        <div id="listContainer"
+             class="border rounded p-3 mb-3"
+             style="min-height:120px; background:#fff; overflow-x:auto;">
+        </div>
+
+        <div>
+            <strong>目前狀態：</strong>
+            <span id="listState" class="ms-2 text-primary fw-bold">HEAD → NULL</span>
+        </div>
+
+    </div>
+
+    <!-- ================= 複雜度分析 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+        <h5 class="mb-4">時間複雜度</h5>
+
+        <div class="row text-center">
+            <div class="col-md-4">
+                <div class="p-3 border rounded">
+                    <div class="fw-bold">搜尋</div>
+                    <div class="text-success fs-5">O(n)</div>
+                    <div class="text-muted small">通常需要從頭一路找</div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="p-3 border rounded">
+                    <div class="fw-bold">頭部插入</div>
+                    <div class="fs-5">O(1)</div>
+                    <div class="text-muted small">直接改 head 即可</div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="p-3 border rounded">
+                    <div class="fw-bold">刪除</div>
+                    <div class="fs-5">O(n)</div>
+                    <div class="text-muted small">通常要先找到目標節點</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= 程式碼區 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+        <h5 class="mb-3">示例程式碼</h5>
+
+        <ul class="nav nav-tabs mb-3">
+            <li class="nav-item">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#python">
+                    Python
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#cpp">
+                    C++
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#java">
+                    Java
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+
+            <div class="tab-pane fade show active" id="python">
+<pre class="bg-light p-3 rounded"><code>
+class Node:
+    def __init__(self, val):
+        self.val = val
+        self.next = None
+</code></pre>
+            </div>
+
+            <div class="tab-pane fade" id="cpp">
+<pre class="bg-light p-3 rounded"><code>
+struct Node {
+    int val;
+    Node* next;
+};
+</code></pre>
+            </div>
+
+            <div class="tab-pane fade" id="java">
+<pre class="bg-light p-3 rounded"><code>
+class Node {
+    int val;
+    Node next;
+}
+</code></pre>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block script %}
+<script src="{{ url_for('static', filename='js/linked_list.js') }}"></script>
+{% endblock %}

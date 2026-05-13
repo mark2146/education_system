@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}Quick Sort{% endblock %}
+
+{% block content %}
+<div id="quickModule" class="container py-4">
+
+    <div class="card p-4 shadow-sm mb-4">
+        <h3 class="mb-3">Quick Sort（快速排序互動遊戲）</h3>
+        <p class="mb-2">
+            這是一個適合初學者的 Quick Sort 練習遊戲。
+            本遊戲固定使用<strong>目前區間最左邊的元素</strong>作為 Pivot，
+            並使用左指標 <strong>L</strong> 與右指標 <strong>R</strong> 來進行分割（partition）。
+        </p>
+        <p class="mb-0">
+            你的任務不是只看動畫，而是要<strong>自己判斷下一步該做什麼</strong>。
+            如果判斷錯誤，系統會立刻跳出提示，幫助你理解 Quick Sort 的邏輯。
+        </p>
+    </div>
+
+    <div class="card p-4 shadow-sm mb-4">
+        <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+            <div>
+                <label class="me-2 fw-bold">格子數量：</label>
+                <input type="range" min="5" max="10" value="6" id="quickBarCount">
+                <span id="quickCountValue">6</span>
+            </div>
+
+            <button class="btn btn-dark btn-sm" id="quickGenerateBtn">生成題目</button>
+            <button class="btn btn-outline-secondary btn-sm" id="quickHintBtn" disabled>提示</button>
+            <button class="btn btn-outline-warning btn-sm" id="quickSkipBtn" disabled>跳過此步</button>
+            <button class="btn btn-outline-danger btn-sm" id="quickResetBtn" disabled>重新開始此題</button>
+        </div>
+
+        <div class="alert alert-light border mb-4" style="font-size:14px;">
+            <strong>遊戲規則：</strong>
+            <ol class="mt-2 mb-1">
+                <li>紫色格子是 Pivot，固定為目前區間最左邊。</li>
+                <li>藍色是左指標 L，橘色是右指標 R。</li>
+                <li>你要觀察目前的 L、R 與 Pivot，判斷下一步。</li>
+                <li>下方按鈕只能選一個：L右移、R左移、交換、Pivot歸位。</li>
+                <li>答錯時系統會立刻提示你錯在哪裡。</li>
+                <li>綠色格子代表該位置已排序完成。</li>
+            </ol>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-md-3">
+                <div class="border rounded p-3 h-100 bg-light">
+                    <div class="fw-bold">目前區間</div>
+                    <div id="quickRangeText">尚未開始</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="border rounded p-3 h-100 bg-light">
+                    <div class="fw-bold">Pivot</div>
+                    <div id="quickPivotText">尚未開始</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="border rounded p-3 h-100 bg-light">
+                    <div class="fw-bold">目前步驟</div>
+                    <div id="quickStepText">請先生成題目</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="border rounded p-3 h-100 bg-light">
+                    <div class="fw-bold">錯誤次數</div>
+                    <div id="quickMistakeText">0</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="quickMessage" class="mb-3 fw-bold text-primary">
+            請按「生成題目」開始。
+        </div>
+
+        <div id="quickPointerArea" class="mb-2"></div>
+        <div id="quickCellsArea" class="mb-2"></div>
+        <div id="quickIndexArea" class="mb-4"></div>
+
+        <div class="border rounded p-3 bg-light">
+            <div class="fw-bold mb-3">請判斷下一步：</div>
+            <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-primary quickActionBtn" data-action="moveL" disabled>L 右移</button>
+                <button class="btn btn-warning quickActionBtn" data-action="moveR" disabled>R 左移</button>
+                <button class="btn btn-success quickActionBtn" data-action="swap" disabled>交換 L 和 R</button>
+                <button class="btn btn-secondary quickActionBtn" data-action="placePivot" disabled>Pivot 歸位</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card p-4 shadow-sm mb-4">
+        <h5 class="mb-4">時間與空間複雜度</h5>
+
+        <div class="row text-center">
+            <div class="col-md-4">
+                <div class="p-3 border rounded">
+                    <div class="fw-bold">最佳情況</div>
+                    <div class="text-success fs-5">O(n log n)</div>
+                    <div class="text-muted small">每次分割都很平均</div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="p-3 border rounded">
+                    <div class="fw-bold">平均情況</div>
+                    <div class="text-primary fs-5">O(n log n)</div>
+                    <div class="text-muted small">實務中常見</div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="p-3 border rounded">
+                    <div class="fw-bold">最壞情況</div>
+                    <div class="text-danger fs-5">O(n²)</div>
+                    <div class="text-muted small">每次 Pivot 都切得很差</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row text-center mt-3">
+            <div class="col-md-12">
+                <div class="p-3 border rounded">
+                    <div class="fw-bold">空間複雜度</div>
+                    <div class="fs-5">O(log n)</div>
+                    <div class="text-muted small">主要來自遞迴呼叫堆疊</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script src="{{ url_for('static', filename='js/quick.js') }}"></script>
+{% endblock %}

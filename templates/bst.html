@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Binary Search Tree{% endblock %}
+
+{% block content %}
+
+<style>
+    .algo-btn {
+        padding: 15px 30px;
+        border-radius: 20px;
+        border: none;
+        background: #e0e0e0;
+        transition: 0.3s;
+        font-weight: 500;
+        min-width: 220px;
+        display: inline-block;
+        text-decoration: none;
+        color: #333;
+        text-align: center;
+    }
+
+    .algo-btn:hover {
+        background: #c9d6df;
+        color: #111;
+    }
+</style>
+
+<div class="container py-5">
+
+    <h2 class="text-center mb-4">Binary Search Tree 模組</h2>
+
+    <p class="text-center text-muted mb-5">
+        Binary Search Tree 是一種具有排序特性的二元樹結構。<br>
+        左子樹所有節點 < 根節點 < 右子樹所有節點
+    </p>
+
+    <div class="d-flex justify-content-center gap-4 flex-wrap">
+
+        <a class="algo-btn" href="/bst-insert">
+            Insert 操作
+        </a>
+
+        <a class="algo-btn" href="/bst-search">
+            Search 操作
+        </a>
+
+        <a class="algo-btn" href="/bst-delete">
+            Delete 操作
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block title %}Postorder Traversal{% endblock %}
+
+{% block content %}
+
+<div id="postorderModule">
+
+    <!-- ================= 標題與原理 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+        <h3 class="mb-3">Postorder Traversal（後序走訪）</h3>
+        <p>
+            Postorder Traversal 是二元樹的一種走訪方式。
+            走訪順序為：
+            <strong>Left → Right → Root</strong>。
+            也就是：
+            <br>
+            ① 先走訪左子樹（Left）<br>
+            ② 再走訪右子樹（Right）<br>
+            ③ 最後拜訪根節點（Root）
+        </p>
+    </div>
+
+    <!-- ================= 互動區 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+
+        <div class="mt-2 mb-3">
+            <button class="btn btn-dark btn-sm" id="generateTreeBtn">
+                生成隨機樹
+            </button>
+        </div>
+
+        <div class="alert alert-light border mb-4" style="font-size:14px;">
+            <strong>使用說明：</strong>
+            <ol class="mt-2 mb-1">
+                <li>請先點擊「生成隨機樹」。</li>
+                <li><strong>先完成左子樹（Left）的走訪。</strong></li>
+                <li>再完成右子樹（Right）的走訪。</li>
+                <li>最後才點根節點（Root）。</li>
+                <li>每點擊一個正確節點，它會變成綠色。</li>
+                <li>若點錯節點，會短暫變紅色提醒。</li>
+                <li>全部節點走訪完成後即完成 Postorder。</li>
+            </ol>
+        </div>
+
+        <!-- 樹顯示區 -->
+        <div id="treeArea"
+             class="border rounded p-3 mb-3"
+             style="min-height:250px;">
+        </div>
+
+        <!-- 走訪結果 -->
+        <div>
+            <strong>目前走訪順序：</strong>
+            <span id="postorderResult" class="ms-2 text-primary fw-bold"></span>
+        </div>
+
+    </div>
+
+    <!-- ================= 複雜度分析 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+        <h5 class="mb-4">時間與空間複雜度</h5>
+
+        <div class="row text-center">
+
+            <div class="col-md-6">
+                <div class="p-3 border rounded">
+                    <div class="fw-bold">時間複雜度</div>
+                    <div class="text-success fs-5">O(n)</div>
+                    <div class="text-muted small">每個節點都會拜訪一次</div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="p-3 border rounded">
+                    <div class="fw-bold">空間複雜度</div>
+                    <div class="fs-5">O(h)</div>
+                    <div class="text-muted small">h 為樹的高度（遞迴堆疊）</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ================= 程式碼區 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+
+        <h5 class="mb-3">示例程式碼</h5>
+
+        <ul class="nav nav-tabs mb-3">
+            <li class="nav-item">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#python">
+                    Python
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#cpp">
+                    C++
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#java">
+                    Java
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#c">
+                    C
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+
+            <!-- Python -->
+            <div class="tab-pane fade show active" id="python">
+<pre class="bg-light p-3 rounded"><code>
+def postorder(root):
+    if root:
+        postorder(root.left)
+        postorder(root.right)
+        print(root.val)
+</code></pre>
+            </div>
+
+            <!-- C++ -->
+            <div class="tab-pane fade" id="cpp">
+<pre class="bg-light p-3 rounded"><code>
+void postorder(Node* root) {
+    if (root == nullptr) return;
+
+    postorder(root->left);
+    postorder(root->right);
+    cout << root->val << " ";
+}
+</code></pre>
+            </div>
+
+            <!-- Java -->
+            <div class="tab-pane fade" id="java">
+<pre class="bg-light p-3 rounded"><code>
+public void postorder(Node root) {
+    if (root == null) return;
+
+    postorder(root.left);
+    postorder(root.right);
+    System.out.print(root.val + " ");
+}
+</code></pre>
+            </div>
+
+            <!-- C -->
+            <div class="tab-pane fade" id="c">
+<pre class="bg-light p-3 rounded"><code>
+void postorder(struct Node* root) {
+    if (root == NULL) return;
+
+    postorder(root->left);
+    postorder(root->right);
+    printf("%d ", root->val);
+}
+</code></pre>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block script %}
+<script src="{{ url_for('static', filename='js/postorder.js') }}"></script>
+{% endblock %}

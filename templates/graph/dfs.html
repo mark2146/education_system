@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+
+{% block title %}DFS{% endblock %}
+
+{% block content %}
+
+<div id="dfsModule">
+
+    <!-- ================= 標題與原理 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+        <h3 class="mb-3">DFS（Depth First Search，深度優先搜尋）</h3>
+        <p>
+            DFS 是圖論的走訪方式之一，核心概念是：
+            <strong>一路走到不能走為止，再回溯（Backtrack）</strong>。
+            <br>
+            通常會用 <strong>遞迴</strong> 或 <strong>Stack</strong> 實作。
+            <br>
+            <span class="text-danger fw-bold">圖可能有 cycle，所以一定要有 visited 來避免無限迴圈。</span>
+        </p>
+    </div>
+
+    <!-- ================= 互動區 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+
+        <div class="mt-2 mb-3 d-flex gap-2 flex-wrap">
+            <button class="btn btn-dark btn-sm" id="generateGraphBtn">生成隨機圖</button>
+            <button class="btn btn-outline-secondary btn-sm" id="resetBtn">重置</button>
+        </div>
+
+        <div class="alert alert-light border mb-4" style="font-size:14px;">
+            <strong>使用說明：</strong>
+            <ol class="mt-2 mb-1">
+                <li>請先點擊「生成隨機圖」。</li>
+                <li>一定從 <strong>Start 節點</strong>開始點。</li>
+                <li>每一步請點選 <strong>DFS 下一個會拜訪的節點</strong>。</li>
+                <li>點對節點會變綠色並加入走訪序列。</li>
+                <li>點錯會短暫變紅色提示。</li>
+                <li>全部節點走訪完成即完成 DFS。</li>
+            </ol>
+            <div class="mt-2">
+                <span class="badge bg-primary">提示</span>
+                我們固定用「鄰接點字母排序（A→B→C…）」決定 DFS 的分支順序，讓答案唯一。
+            </div>
+        </div>
+
+        <!-- Graph 顯示區 -->
+        <div id="graphArea"
+             class="border rounded p-3 mb-3"
+             style="min-height:280px;">
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="p-3 border rounded bg-light">
+                    <div class="fw-bold mb-2">目前走訪順序（Visited Order）</div>
+                    <div id="dfsResult" class="text-primary fw-bold"></div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="p-3 border rounded bg-light">
+                    <div class="fw-bold mb-2">Stack（展示 DFS 回溯用）</div>
+                    <div id="stackView" class="text-dark"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ================= 複雜度分析 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+        <h5 class="mb-4">時間與空間複雜度</h5>
+
+        <div class="row text-center">
+
+            <div class="col-md-6">
+                <div class="p-3 border rounded">
+                    <div class="fw-bold">時間複雜度</div>
+                    <div class="text-success fs-5">O(V + E)</div>
+                    <div class="text-muted small">V 為節點數，E 為邊數</div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="p-3 border rounded">
+                    <div class="fw-bold">空間複雜度</div>
+                    <div class="fs-5">O(V)</div>
+                    <div class="text-muted small">visited + 遞迴/Stack 最多存 V 個節點</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ================= 程式碼區 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+
+        <h5 class="mb-3">示例程式碼</h5>
+
+        <ul class="nav nav-tabs mb-3">
+            <li class="nav-item">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#python">
+                    Python
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#cpp">
+                    C++
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#java">
+                    Java
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#c">
+                    C
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+
+            <div class="tab-pane fade show active" id="python">
+<pre class="bg-light p-3 rounded"><code>
+def dfs(u, adj, visited):
+    visited[u] = True
+    print(u)
+    for v in adj[u]:
+        if not visited[v]:
+            dfs(v, adj, visited)
+</code></pre>
+            </div>
+
+            <div class="tab-pane fade" id="cpp">
+<pre class="bg-light p-3 rounded"><code>
+void dfs(int u, vector<vector<int>>& adj, vector<bool>& visited){
+    visited[u] = true;
+    cout << u << " ";
+    for(int v: adj[u]){
+        if(!visited[v]) dfs(v, adj, visited);
+    }
+}
+</code></pre>
+            </div>
+
+            <div class="tab-pane fade" id="java">
+<pre class="bg-light p-3 rounded"><code>
+void dfs(int u, List&lt;List&lt;Integer&gt;&gt; adj, boolean[] visited){
+    visited[u] = true;
+    System.out.print(u + " ");
+    for(int v: adj.get(u)){
+        if(!visited[v]) dfs(v, adj, visited);
+    }
+}
+</code></pre>
+            </div>
+
+            <div class="tab-pane fade" id="c">
+<pre class="bg-light p-3 rounded"><code>
+void dfs(int u){
+    visited[u] = 1;
+    printf("%d ", u);
+    for(int i=0;i&lt;deg[u];i++){
+        int v = adj[u][i];
+        if(!visited[v]) dfs(v);
+    }
+}
+</code></pre>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block script %}
+<script src="{{ url_for('static', filename='js/dfs.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+
+{% block title %}Insertion Sort{% endblock %}
+
+{% block content %}
+<style>
+.bar {
+    width: 30px;
+    border-radius: 6px;
+    background: #6c757d;
+    cursor: grab;
+    user-select: none;
+    transition: 0.2s;
+}
+
+.sorted {
+    background: #28a745 !important;
+}
+
+.key {
+    background: #007bff !important;
+}
+
+.drop-hint {
+    outline: 3px dashed rgba(0,0,0,.25);
+    outline-offset: 2px;
+}
+</style>
+
+<div id="insertionModule">
+
+    <!-- ================= 標題與原理 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+        <h3 class="mb-3">Insertion Sort（插入排序）</h3>
+        <p>
+            Insertion Sort 的核心概念是「維持左側區間為已排序」。
+            每一輪會選取一個元素（key），
+            將它插入到左側已排序區間的正確位置。
+            這個過程類似撲克牌整理牌面。
+        </p>
+    </div>
+
+    <!-- ================= 互動區 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+
+        <div class="mt-2 mb-3">
+            <label>長條數量：</label>
+            <input type="range" min="5" max="12" value="6" id="insertionBarCount">
+            <span id="insertionCountValue">6</span>
+            <button class="btn btn-dark btn-sm ms-3" id="insertionGenerateBtn">
+                生成
+            </button>
+        </div>
+
+        <div class="alert alert-light border mb-4" style="font-size:14px;">
+            <strong>使用說明：</strong>
+            <ol class="mt-2 mb-1">
+                <li>藍色為目前要插入的元素（key）。</li>
+                <li>綠色區域為已排序完成的區間。</li>
+                <li>請將藍色 key 拖曳到左側已排序區中的正確位置。</li>
+                <li>若 key 本來就在正確位置，請將它拖回原本位置即可完成本輪。</li>
+                <li>插入正確後會自動進入下一輪排序。</li>
+            </ol>
+        </div>
+
+        <div id="insertionBarsArea"
+            class="d-flex align-items-end gap-2"
+            style="height:260px;">
+        </div>
+
+    </div>
+
+    <!-- ================= 複雜度分析 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+        <h5 class="mb-4">時間與空間複雜度</h5>
+
+        <div class="row text-center">
+
+            <div class="col-md-4">
+                <div class="p-3 border rounded">
+                    <div class="fw-bold">最佳情況</div>
+                    <div class="text-success fs-5">O(n)</div>
+                    <div class="text-muted small">已排序情況</div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="p-3 border rounded">
+                    <div class="fw-bold">平均 / 最壞</div>
+                    <div class="text-danger fs-5">O(n²)</div>
+                    <div class="text-muted small">反序情況</div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="p-3 border rounded">
+                    <div class="fw-bold">空間複雜度</div>
+                    <div class="fs-5">O(1)</div>
+                    <div class="text-muted small">原地排序</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ================= 程式碼區 ================= -->
+    <div class="card p-4 shadow-sm mb-4">
+
+        <h5 class="mb-3">示例程式碼</h5>
+
+        <ul class="nav nav-tabs mb-3">
+            <li class="nav-item">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#py">
+                    Python
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#cpp">
+                    C++
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#java">
+                    Java
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#c">
+                    C
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+
+            <!-- Python -->
+            <div class="tab-pane fade show active" id="py">
+<pre class="bg-light p-3 rounded"><code>
+def insertion_sort(nums):
+    for i in range(1, len(nums)):
+        key = nums[i]
+        j = i - 1
+
+        while j >= 0 and nums[j] > key:
+            nums[j + 1] = nums[j]
+            j -= 1
+
+        nums[j + 1] = key
+</code></pre>
+            </div>
+
+            <!-- C++ -->
+            <div class="tab-pane fade" id="cpp">
+<pre class="bg-light p-3 rounded"><code>
+void insertionSort(vector<int>& nums) {
+    int n = nums.size();
+
+    for(int i = 1; i < n; i++) {
+        int key = nums[i];
+        int j = i - 1;
+
+        while(j >= 0 && nums[j] > key) {
+            nums[j + 1] = nums[j];
+            j--;
+        }
+
+        nums[j + 1] = key;
+    }
+}
+</code></pre>
+            </div>
+
+            <!-- Java -->
+            <div class="tab-pane fade" id="java">
+<pre class="bg-light p-3 rounded"><code>
+public void insertionSort(int[] nums) {
+    int n = nums.length;
+
+    for(int i = 1; i < n; i++) {
+        int key = nums[i];
+        int j = i - 1;
+
+        while(j >= 0 && nums[j] > key) {
+            nums[j + 1] = nums[j];
+            j--;
+        }
+
+        nums[j + 1] = key;
+    }
+}
+</code></pre>
+            </div>
+
+            <!-- C -->
+            <div class="tab-pane fade" id="c">
+<pre class="bg-light p-3 rounded"><code>
+#include <stdio.h>
+
+void insertionSort(int nums[], int n) {
+    for(int i = 1; i < n; i++) {
+        int key = nums[i];
+        int j = i - 1;
+
+        while(j >= 0 && nums[j] > key) {
+            nums[j + 1] = nums[j];
+            j--;
+        }
+
+        nums[j + 1] = key;
+    }
+}
+
+int main() {
+    int nums[] = {5, 3, 8, 4, 2};
+    int n = sizeof(nums) / sizeof(nums[0]);
+
+    insertionSort(nums, n);
+
+    for(int i = 0; i < n; i++) {
+        printf("%d ", nums[i]);
+    }
+
+    return 0;
+}
+</code></pre>
+            </div>
+
+        </div>
+    </div>
+
+    
+
+</div>
+
+{% endblock %}
+
+{% block script %}
+<script src="{{ url_for('static', filename='js/insertion.js') }}"></script>
+{% endblock %}

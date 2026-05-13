@@ -133,6 +133,7 @@ def linked_list():
 @app.route("/data-structure")
 def data_structure():
     return render_template("data_structure.html")
-
+    
 if __name__ == "__main__":
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)

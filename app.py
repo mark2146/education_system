@@ -6,17 +6,23 @@ from openai import OpenAI
 load_dotenv()
 
 app = Flask(__name__)
+app.config["MAX_CONTENT_LENGTH"] = 32 * 1024
 
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 @app.route("/chat-api", methods=["POST"])
 def chat_api():
     try:
+        expected_token = os.getenv("APP_ACCESS_TOKEN", "").strip()
+        if expected_token and request.headers.get("Authorization") != f"Bearer {expected_token}":
+            return jsonify({"reply": "Unauthorized"}), 401
         data = request.get_json()
         user_message = data.get("message", "").strip()
 
         if not user_message:
             return jsonify({"reply": "請先輸入訊息喔。"}), 400
+        if len(user_message) > 2000:
+            return jsonify({"reply": "訊息過長。"}), 413
 
         response = client.chat.completions.create(
             model="gpt-4o-mini",
@@ -35,8 +41,9 @@ def chat_api():
         reply = response.choices[0].message.content
         return jsonify({"reply": reply})
 
-    except Exception as e:
-        return jsonify({"reply": f"發生錯誤：{str(e)}"}), 500
+    except Exception:
+        app.logger.exception("Chat request failed")
+        return jsonify({"reply": "服務暫時無法使用，請稍後再試。"}), 500
     
 @app.route("/")
 def home():

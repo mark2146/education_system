@@ -28,7 +28,7 @@ python -m pip install -r requirements.txt
 cp .env.example .env
 ```
 
-The visualizations work without an API key. To enable chat, set `OPENAI_API_KEY` in `.env`.
+The visualizations work without an API key. To enable chat, set `OPENAI_API_KEY` in `.env`. For a shared deployment, also set `APP_ACCESS_TOKEN` and configure the frontend/reverse proxy to send it as a bearer token.
 
 ## Run
 
@@ -55,8 +55,8 @@ requirements.txt   Python runtime dependencies
 ## Security notes
 
 - Keep `.env` and `OPENAI_API_KEY` out of version control.
-- `/chat-api` consumes a paid API and currently has no authentication or rate limiting. Add both before public deployment.
-- Do not return raw exception details to public clients; log them server-side instead.
+- `/chat-api` supports optional bearer-token protection, a 32 KB request limit, and a 2,000-character message limit. Add per-client rate limiting before public deployment.
+- Internal exceptions are logged server-side and are not returned to clients.
 - Set request-size limits and production security headers at the application or reverse proxy.
 
 ## Status
